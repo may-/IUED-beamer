@@ -1,0 +1,52 @@
+% Overview of the selectable block styles A-H.
+% Choose one for a whole talk with \usetheme[blocks=<style>]{iued},
+% or switch with \blockstyle{<style>} (letter or name), also inside a frame.
+\documentclass[aspectratio=169]{beamer}
+\usetheme{iued}
+\graphicspath{{figures/}}
+\secondarylogo{iued-logo.pdf}
+
+\title{Block styles}
+\author{iued theme}
+\institute[IÜD]{Institut für Übersetzen und Dolmetschen}
+\date{}
+
+\newcommand\demo{%
+  \begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Definition}
+      Translation memory: a database of previously translated segments.
+    \end{block}
+    \begin{alertblock}{Important}
+      Deadline for registration is 15 January.
+    \end{alertblock}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{exampleblock}{Example}
+      Source: \emph{Zukunft seit 1386}\\
+      Target: Future since 1386
+    \end{exampleblock}
+    \begin{block}{}
+      A block without a title.
+    \end{block}
+  \end{column}
+  \end{columns}}
+
+% #1 letter, #2 name, #3 where it comes from
+\newcommand\styleframe[3]{%
+  \begin{frame}{#1 \textperiodcentered{} #2}
+    \framesubtitle{#3: \texttt{\textbackslash blockstyle\{#1\}} or \texttt{\{#2\}}}
+    \blockstyle{#1}
+    \demo
+  \end{frame}}
+
+\begin{document}
+\styleframe{A}{card}{Default}
+\styleframe{B}{outline}{Outlined box}
+\styleframe{C}{edge}{Red edge}
+\styleframe{D}{label}{No box}
+\styleframe{E}{teaser}{Teaser card}
+\styleframe{F}{hairline}{Separator lines}
+\styleframe{G}{tab}{Button tab}
+\styleframe{H}{topline}{Red top line}
+\end{document}

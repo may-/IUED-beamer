@@ -1,0 +1,202 @@
+% Outer style file for the IÜD / Universität Heidelberg beamer theme
+% by Bjoern Malte Schaefer, ITA/Heidelberg
+% heavily modified by Jean-Claude Waizmann, ITA/Heidelberg
+% Edited by Tim M. Tugendhat, ZAH/ARI, 19/10/2015
+% Reworked after the Universität Heidelberg websites (www.uni-heidelberg.de,
+% institute sites such as www.iued.uni-heidelberg.de):
+%   - white header: current section as a small uppercase "nav" label on the
+%     left, institute logo + university logo on the right (as on the websites)
+%   - frame titles in bold upper case
+%   - title page with a "hero" band (photo or red) and white uppercase title
+%   - section pages with a hairline from the left edge and a large pale
+%     "ghost" word behind the heading
+%   - footer: hairline (optionally a red progress bar), institute, title,
+%     author on the left, page number on the right
+% based on LaTeX beamer by Till Tantau <tantau@users.sourceforge.net>
+%
+% User commands:
+%   \secondarylogo[<height>]{<file>}  institute logo, left of the university logo
+%   \titlebackground{<file>}          photo for the title page hero band
+
+\ProvidesPackage{beamerouterthemeiued}
+\RequirePackage{tikz}
+\usetikzlibrary{fadings}
+\RequirePackage{graphicx}
+
+\mode<presentation>
+
+\DeclareOptionBeamer{bw}{\def\iued@opt@bw{}}
+\DeclareOptionBeamer{progressbar}{\def\iued@opt@progressbar{}}
+\ProcessOptionsBeamer
+
+% --- logo files ------------------------------------------------------------
+\ifdefined\iued@opt@bw
+  \def\iued@logofile{hd_logo_standard_sw_16cm_rgb}
+\else
+  \def\iued@logofile{hd_logo_standard_16cm_rgb}
+\fi
+
+% --- geometry (relative to the paper, so 4:3 and 16:9 both work) ----------
+\newlength\iued@margin       \setlength\iued@margin{0.05\paperwidth}
+\newlength\iued@topmargin    \setlength\iued@topmargin{0.04\paperheight}
+\newlength\iued@logoheight   \setlength\iued@logoheight{0.095\paperheight}
+\newlength\iued@headgap      \setlength\iued@headgap{0.035\paperheight}
+\newlength\iued@footskip     \setlength\iued@footskip{0.03\paperheight}
+\newlength\iued@rulewidth    \setlength\iued@rulewidth{\dimexpr\paperwidth-2\iued@margin\relax}
+\newlength\iued@heroheight   \setlength\iued@heroheight{0.42\paperheight}
+% usable height of a frame body (title and section pages)
+\newlength\iued@pageheight   \setlength\iued@pageheight{0.72\paperheight}
+
+\newbox\iued@box
+
+\setbeamersize{text margin left=\iued@margin,text margin right=\iued@margin}
+
+% --- user commands -----------------------------------------------------------
+\def\iued@secondarylogo{}
+\newlength\iued@secondarylogoheight
+\setlength\iued@secondarylogoheight{\iued@logoheight}
+\newcommand{\secondarylogo}[2][]{%
+  \gdef\iued@secondarylogo{#2}%
+  \def\iued@tmp{#1}%
+  \ifx\iued@tmp\@empty\else\global\iued@secondarylogoheight=#1\relax\fi}
+
+\def\iued@titlebackground{}
+\newcommand{\titlebackground}[1]{\gdef\iued@titlebackground{#1}}
+
+% vertically centred inline box
+\newcommand\iued@vc[1]{\ensuremath{\vcenter{\hbox{#1}}}}
+
+% --- headline: section label left, logos right ------------------------------
+\defbeamertemplate*{headline}{iued}{%
+  \vbox{%
+    \vskip\iued@topmargin
+    \hbox to \paperwidth{\hskip\iued@margin
+      \iued@vc{\usebeamerfont{headline}\usebeamercolor[fg]{headline}%
+        \MakeUppercase{\insertsectionhead}}%
+      \hfill
+      \ifx\iued@secondarylogo\@empty\else
+        \iued@vc{\includegraphics[height=\iued@secondarylogoheight]{\iued@secondarylogo}}%
+        \hskip0.03\paperwidth
+      \fi
+      \iued@vc{\includegraphics[height=\iued@logoheight]{\iued@logofile}}%
+      \hskip\iued@margin}%
+    \vskip\iued@headgap}%
+}
+
+% --- frame title: bold upper case, grey subtitle ---------------------------
+\defbeamertemplate*{frametitle}{iued}{%
+  \vbox{\hsize=\textwidth \raggedright
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+     \MakeUppercase{\insertframetitle}\par}%
+    \ifx\insertframesubtitle\@empty\else
+      \vskip0.3ex
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \insertframesubtitle\par}%
+    \fi}%
+  \vskip0.8em
+}
+
+% --- footline: hairline / progress bar, then text ---------------------------
+\def\iued@footsep{}
+\newcommand\iued@footitem[2]{%
+  \ifx#1\@empty\else\ifx#1\relax\else\iued@footsep#2\def\iued@footsep{\enspace\textperiodcentered\enspace}\fi\fi}
+
+\defbeamertemplate*{footline}{iued}{%
+  \hbox to \paperwidth{\hskip\iued@margin
+    \usebeamercolor{progressbar}%
+    \begin{tikzpicture}
+      \fill[progressbar.bg] (0,0) rectangle (\the\iued@rulewidth,0.3pt);
+      \ifdefined\iued@opt@progressbar
+        \ifnum\inserttotalframenumber>1
+          \fill[progressbar.fg] (0,-0.25pt) rectangle
+            ({\the\iued@rulewidth*(\insertframenumber-1)/(\inserttotalframenumber-1)},0.55pt);
+        \fi
+      \fi
+    \end{tikzpicture}\hss}%
+  \vskip1.6mm
+  \hbox to \paperwidth{\hskip\iued@margin
+    \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+    \iued@footitem\beamer@shortinstitute{\insertshortinstitute}%
+    \iued@footitem\beamer@shorttitle{\insertshorttitle}%
+    \iued@footitem\beamer@shortauthor{\insertshortauthor}%
+    \hfill{\usebeamercolor[fg]{headline}\bfseries\insertframenumber}%
+    \hskip\iued@margin}%
+  \vskip\iued@footskip
+}
+
+% --- title page: hero band ---------------------------------------------------
+\newcommand\iued@hero{%
+  \usebeamercolor{hero}%
+  \begin{tikzpicture}[inner sep=0pt]
+    \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\iued@heroheight);
+    \ifx\iued@titlebackground\@empty
+      \fill[hero.bg] (0,0) rectangle (\the\paperwidth,\the\iued@heroheight);
+    \else
+      % scale the photo to cover the band, then darken it like the website
+      \setbox\iued@box=\hbox{\includegraphics{\iued@titlebackground}}%
+      \begin{scope}
+        \clip (0,0) rectangle (\the\paperwidth,\the\iued@heroheight);
+        \ifdim\dimexpr\iued@heroheight*\wd\iued@box/\ht\iued@box\relax>\paperwidth
+          \node at (0.5\paperwidth,0.5\iued@heroheight)
+            {\includegraphics[height=\iued@heroheight]{\iued@titlebackground}};
+        \else
+          \node at (0.5\paperwidth,0.5\iued@heroheight)
+            {\includegraphics[width=\paperwidth]{\iued@titlebackground}};
+        \fi
+        \fill[black,fill opacity=0.25] (0,0) rectangle (\the\paperwidth,\the\iued@heroheight);
+        \fill[black,fill opacity=0.45,path fading=east]
+          (0,0) rectangle (\the\paperwidth,\the\iued@heroheight);
+      \end{scope}
+    \fi
+    \node[anchor=south west,text width=0.8\paperwidth,align=left]
+      at (\the\iued@margin,0.13\iued@heroheight) {%
+        {\usebeamerfont{title}\usebeamercolor[fg]{title}%
+         \MakeUppercase{\inserttitle}\par}%
+        \ifx\insertsubtitle\@empty\else
+          \vskip0.6ex
+          {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+        \fi};
+  \end{tikzpicture}%
+}
+
+\defbeamertemplate*{title page}{iued}{%
+  \vbox to \iued@pageheight{%
+    \nointerlineskip
+    \moveleft\iued@margin\hbox{\iued@hero}%
+    \vskip0pt plus 1fill
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \vskip0.3em
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+    \vskip0.8em
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\MakeUppercase{\insertdate}\par}%
+    \vskip0pt plus 1.2fill}%
+}
+
+% --- chapter divider slide ----------------------------------------------------
+\defbeamertemplate*{section page}{iued}{%
+  \vbox to \iued@pageheight{%
+    \vskip0pt plus 1fill
+    % hairline from the left paper edge, then the red section number
+    \moveleft\iued@margin\hbox{%
+      \usebeamercolor{hairline}%
+      \color{hairline.fg}\rule[0.45ex]{\dimexpr\iued@margin+0.08\paperwidth\relax}{0.5pt}%
+      \hskip0.02\paperwidth
+      {\usebeamerfont{section number}\usebeamercolor[fg]{section number}%
+       \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber}}%
+    \vskip0.6em
+    % pale ghost word behind the heading, as on the website
+    \hbox{\makebox[0pt][l]{\raisebox{-0.27\paperheight}[0pt][0pt]{%
+      \usebeamercolor[fg]{section ghost}%
+      \fontsize{0.28\paperheight}{0.28\paperheight}\mdseries\selectfont
+      \insertsectionhead}}}%
+    \nointerlineskip
+    \vbox{\hsize=\textwidth\raggedright
+      \usebeamerfont{section title}\usebeamercolor[fg]{section title}%
+      \MakeUppercase{\insertsectionhead}\par}%
+    \vskip0pt plus 1.4fill}%
+}
+
+\setbeamertemplate{background canvas}[default]
+
+\mode
+<all>

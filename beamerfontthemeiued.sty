@@ -1,0 +1,65 @@
+% Font style file for the IÜD / Universität Heidelberg beamer theme
+% by Bjoern Malte Schaefer, ITA/Heidelberg
+% Edited by Tim M. Tugendhat, ZAH/ARI, 19/10/2015
+% Reworked after the Universität Heidelberg websites: Roboto, bold
+% uppercase headings, small uppercase grey "datelines".
+% Works with pdfLaTeX (Type 1 Roboto) and XeLaTeX/LuaLaTeX (OpenType Roboto).
+
+\ProvidesPackage{beamerfontthemeiued}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+\fi
+\RequirePackage[sfdefault]{roboto}
+
+\mode<presentation>
+
+% title page
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\normalsize,series=\bfseries}
+\setbeamerfont{institute}{size=\small,series=\mdseries}
+\setbeamerfont{date}{size=\scriptsize,series=\mdseries}
+
+% frame titles (set in upper case by the outer theme)
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\mdseries}
+\setbeamerfont{kicker}{size=\tiny,series=\bfseries}% section label above titles
+
+% chapter divider slide
+\setbeamerfont{section title}{size=\huge,series=\bfseries}
+\setbeamerfont{section number}{size=\large,series=\bfseries}
+
+% header / footer
+\setbeamerfont{headline}{size=\tiny,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny,series=\mdseries}
+
+% text
+\setbeamerfont{structure}{series=\mdseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamerfont{example text}{series=\bfseries}
+
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\footnotesize}
+\setbeamerfont{enumerate item}{series=\bfseries}
+
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+
+\setbeamerfont{section in toc}{series=\bfseries}
+\setbeamerfont{subsection in toc}{series=\mdseries,size=\small}
+
+\setbeamertemplate{bibliography item}[text]
+\setbeamerfont{bibliography entry author}{shape=\upshape,series=\bfseries,size=\normalsize}
+\setbeamerfont{bibliography entry title}{shape=\upshape,size=\small,series=\mdseries}
+\setbeamerfont{bibliography entry journal}{shape=\upshape,size=\small,series=\mdseries}
+\setbeamerfont{bibliography entry note}{shape=\upshape,size=\small,series=\mdseries}
+
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{verse}{family=\rmfamily,shape=\itshape}
+
+% \emph = bold red, as in the original theme
+\renewcommand{\emph}[1]{\textcolor{WebRed}{\textbf{#1}}}
+
+\mode
+<all>

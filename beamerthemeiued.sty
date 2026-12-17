@@ -1,0 +1,55 @@
+% Master style file for the IÜD / Universität Heidelberg beamer theme
+% by Bjoern Malte Schaefer, ITA/Heidelberg
+% Edited by Tim M. Tugendhat, ZAH/ARI, 19/10/2015
+% Reworked after the look of the Universität Heidelberg websites
+% based on LaTeX beamer by Till Tantau <tantau@users.sourceforge.net>
+%
+% Options (\usetheme[<options>]{iued}):
+%   bw            black-and-white university logo
+%   progressbar   red progress bar on the footer hairline
+%   sectionpages  insert a chapter divider slide at every \section
+%   blocks=<s>    block style A-H (see beamerinnerthemeiued.sty), default A;
+%                 switch later with \blockstyle{<s>}
+
+\ProvidesPackage{beamerthemeiued}
+
+\mode<presentation>
+
+\DeclareOptionBeamer{bw}{\def\iued@opt@bw{}}
+\DeclareOptionBeamer{progressbar}{\def\iued@opt@progressbar{}}
+\DeclareOptionBeamer{sectionpages}{\def\iued@opt@sectionpages{}}
+\DeclareOptionBeamer{blocks}{\def\iued@opt@blocks{#1}}
+\ProcessOptionsBeamer
+
+\usefonttheme{iued}
+\usecolortheme{iued}
+\useoutertheme{iued}
+\useinnertheme{iued}
+
+\usetikzlibrary{arrows.meta}
+
+% Lists: thin red arrows as on the website, grey dashes below
+\setbeamertemplate{itemize item}{%
+  \usebeamercolor[fg]{item}%
+  \tikz[baseline=-0.55ex]\draw[line width=0.6pt,
+    -{Straight Barb[length=2.2pt,width=4.6pt]}] (0,0) -- (0.9em,0);}
+\setbeamertemplate{itemize subitem}{\usebeamercolor[fg]{subitem}\textendash}
+\setbeamertemplate{itemize subsubitem}{\usebeamercolor[fg]{subsubitem}\textperiodcentered}
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamertemplate{navigation symbols}{}
+
+% table of contents: red two-digit numbers
+\setbeamertemplate{section in toc}{%
+  \leavevmode
+  {\usebeamercolor[fg]{section number}%
+   \ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber}%
+  \hskip1em\inserttocsection\par}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\leftskip=2.2em\inserttocsubsection\par}
+
+\ifdefined\iued@opt@sectionpages
+  \AtBeginSection{\frame{\sectionpage}}
+\fi
+
+\mode<all>

@@ -1,0 +1,67 @@
+% Colour style file for the IÜD / Universität Heidelberg beamer theme
+% by Bjoern Malte Schaefer, ITA/Heidelberg
+% Edited by Tim M. Tugendhat, ZAH/ARI, 19/10/2015
+% Reworked after the Universität Heidelberg websites: white pages, dark grey
+% text, red used sparingly for arrows, numbers and "buttons", light grey cards.
+
+\ProvidesPackage{beamercolorthemeiued}
+\RequirePackage{unihdcolours}
+\selectcolormodel{rgb}
+\mode<presentation>
+
+% basics
+\setbeamercolor*{normal text}{fg=WebDark,bg=white}
+\setbeamercolor*{background canvas}{bg=white}
+\setbeamercolor*{structure}{fg=WebDark}
+\setbeamercolor*{alerted text}{fg=WebRed}
+\setbeamercolor*{example text}{fg=WebRed}
+
+% titles
+\setbeamercolor*{title}{fg=white}% on the hero band
+\setbeamercolor*{subtitle}{fg=white}
+\setbeamercolor*{hero}{fg=white,bg=WebRed}% hero band without a picture
+\setbeamercolor*{author}{fg=WebDark}
+\setbeamercolor*{institute}{fg=WebGray}
+\setbeamercolor*{date}{fg=WebGray}
+\setbeamercolor*{frametitle}{fg=WebDark}
+\setbeamercolor*{framesubtitle}{fg=WebGray}
+\setbeamercolor*{kicker}{fg=WebGray}
+\setbeamercolor*{section title}{fg=WebDark}
+\setbeamercolor*{section number}{fg=WebRed}
+\setbeamercolor*{section ghost}{fg=WebCard!85!WebLine}
+\setbeamercolor*{subsection title}{fg=WebDark}
+
+% head and foot
+\setbeamercolor*{headline}{fg=WebDark}
+\setbeamercolor*{footline}{fg=WebGray}
+\setbeamercolor*{hairline}{fg=WebLine}
+\setbeamercolor*{progressbar}{fg=WebRed,bg=WebLine}
+
+% lists and table of contents
+\setbeamercolor*{item}{fg=WebRed}
+\setbeamercolor*{subitem}{fg=WebGrayLight}
+\setbeamercolor*{subsubitem}{fg=WebGrayLight}
+\setbeamercolor*{enumerate item}{fg=WebRed}
+\setbeamercolor*{item projected}{fg=white,bg=WebRed}
+\setbeamercolor*{section number projected}{fg=WebRed}
+\setbeamercolor*{section in toc}{fg=WebDark}
+\setbeamercolor*{subsection in toc}{fg=WebGray}
+
+% blocks: grey "cards"; alerted = red "button" card
+\setbeamercolor*{block title}{fg=WebDark,bg=WebCard}
+\setbeamercolor*{block body}{fg=WebDark,bg=WebCard}
+\setbeamercolor*{block title alerted}{fg=white,bg=WebRed}
+\setbeamercolor*{block body alerted}{fg=white,bg=WebRed}
+\setbeamercolor*{block title example}{fg=WebRed,bg=WebCard}
+\setbeamercolor*{block body example}{fg=WebDark,bg=WebCard}
+
+% palettes, used only by other beamer themes
+\setbeamercolor*{palette primary}{fg=white,bg=WebRed}
+\setbeamercolor*{palette secondary}{fg=white,bg=WebRedDark}
+\setbeamercolor*{palette tertiary}{fg=WebDark,bg=WebCard}
+\setbeamercolor*{palette quaternary}{fg=WebDark,bg=white}
+\setbeamercolor*{separation line}{}
+\setbeamercolor*{fine separation line}{}
+
+\mode
+<all>

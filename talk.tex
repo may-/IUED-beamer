@@ -1,0 +1,118 @@
+\documentclass[mathserif]{beamer}
+\setbeamertemplate{navigation symbols}{}
+
+\mode<presentation>
+{
+\usetheme[sectionpages]{iued}% options: bw, progressbar, sectionpages
+\setbeamercovered{transparent}
+}
+%\usefonttheme{serif}
+
+\setbeamertemplate{navigation symbols}{}
+\usepackage[british]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp,latexsym}
+\usepackage{amsmath,amssymb}
+\usepackage{epstopdf}
+\usepackage{epsfig}
+\usepackage{float}
+\usepackage{verbatim}
+\usepackage{eurosym}
+\usepackage{lscape}
+\usepackage{amsthm}
+\usepackage{color}
+\usepackage{media9}
+\usepackage{gensymb}
+\usepackage{amsfonts} 
+\usepackage{graphicx}
+\usepackage{ulem}
+
+\usepackage{tikz}
+
+% --- CJK scripts (Chinese, Japanese, Korean) ---------------------------------
+% pdfLaTeX cannot handle CJK properly. Compile with XeLaTeX instead:
+%   latexmk -xelatex talk.tex
+% (the theme then uses Arial via fontspec; inputenc above is not needed)
+% and uncomment:
+%
+%\usepackage{xeCJK}
+%\setCJKsansfont{Hiragino Sans}[UprightFont=* W3, BoldFont=* W6] % beamer uses sans
+%\setCJKmainfont{Hiragino Mincho ProN}                           % serif text
+%
+% Hiragino is a Japanese font. For other languages, define extra families
+% and switch locally, e.g. {\zhsc 海德堡大学} or {\korean 하이델베르크 대학교}:
+%\newCJKfontfamily\zhsc{PingFang SC}         % Simplified Chinese (TC: Traditional)
+%\newCJKfontfamily\korean{Apple SD Gothic Neo} % Hiragino has no Hangul
+%\xeCJKsetup{CJKspace=true}                  % keep spaces between Korean words
+%
+% The fonts above exist only on macOS. Elsewhere (Linux, Overleaf) use
+% Noto Sans CJK JP/SC/TC/KR. For mainly Japanese talks, LuaLaTeX with
+% \usepackage{luatexja} gives better Japanese line breaking.
+% ------------------------------------------------------------------------------
+
+\setbeamercovered{invisible}
+\graphicspath{{figures/}}
+
+\title{My Talk} 
+\subtitle{with a subtitle}
+\author{{Name}}
+\institute[Institut für Übersetzen und Dolmetschen, IÜD]{Universität Heidelberg\\Institut für Übersetzen und Dolmetschen}
+% institute logo, shown in the header left of the university logo
+% (IÜD logo cropped from the institute website header)
+\secondarylogo{iued-logo.pdf}
+% optional photo for the title page (landscape works best); red band otherwise
+%\titlebackground{my-photo.jpg}
+
+\date{31.12.2026}
+\input{newcommands.tex}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\addtocounter{framenumber}{-1}
+\frame{
+\frametitle{Table of contents}
+\tableofcontents
+}
+\section{Introduction}
+\frame{\frametitle{This talk}
+\begin{itemize}
+\item Is using the Uni Heidelberg corporate design
+\item That's quite good
+\end{itemize}
+}
+\section{The middle bit}
+\frame{\frametitle{Let's talk about}
+\framesubtitle{A subtitle in regular weight}
+\begin{itemize}
+\item Complicated things
+\begin{itemize}
+\item and \alert{important} details
+\end{itemize}
+\item Simple things
+\end{itemize}
+}
+\frame{\frametitle{Shit gets real}
+\begin{exampleblock}{My favourite formula}
+\[
+F = ma
+\]
+\end{exampleblock}
+\begin{block}{A normal block}
+Grey card, like the teasers on the website.
+\end{block}
+\begin{alertblock}{An alert block}
+Red card, like the website buttons.
+\end{alertblock}
+}
+\section{The end bit}
+\frame{\frametitle{This talk}
+\begin{itemize}
+\item is now finished
+\end{itemize}
+}
+
+
+\end{document}

@@ -1,0 +1,154 @@
+% Inner style file for the IÜD / Universität Heidelberg beamer theme:
+% selectable block styles A-H, after elements of the university websites.
+%
+%   A  card      grey card; alert = red card                  (news teasers)
+%   B  outline   white box with grey hairline border          ("Demokratie braucht
+%                                                              freie Forschung" box)
+%   C  edge      grey card with red line on the left
+%   D  label     no box: short line + small uppercase label   ("01", "AUSZEICHNUNG")
+%   E  teaser    grey card, uppercase label, red arrow         (homepage teasers)
+%   F  hairline  grey separator lines above and below          (link lists)
+%   G  tab       title as a small red "button" tab             ("Newsroom" button)
+%   H  topline   grey card with red line on top
+%
+% Select with \usetheme[blocks=<style>]{iued} or \blockstyle{<style>}.
+% \blockstyle works in the preamble, between frames, or inside a frame
+% (then only for that frame). <style> is the letter or the name.
+
+\ProvidesPackage{beamerinnerthemeiued}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage{unihdcolours}
+
+\mode<presentation>
+
+\ifdefined\iued@opt@blocks\else\def\iued@opt@blocks{A}\fi
+\DeclareOptionBeamer{blocks}{\def\iued@opt@blocks{#1}}
+\ProcessOptionsBeamer
+
+% thin arrow as used for links on the website; optional colour
+\newcommand\iued@arrow[1][WebRed]{\tikz[baseline=-0.55ex]\draw[#1,line width=0.6pt,
+    -{Straight Barb[length=2.2pt,width=4.6pt]}] (0,0) -- (0.9em,0);}
+
+% --- tcolorbox styles ------------------------------------------------------
+\let\iued@titlefmt\@firstofone
+\tcbset{
+  iued/base/.style={enhanced, sharp corners, boxrule=0pt, frame hidden,
+    left=2mm, right=2mm, top=1.2mm, bottom=1.4mm, toptitle=1.2mm, bottomtitle=0.2mm,
+    fonttitle=\bfseries, halign=left, before skip=0.8ex, after skip=0.8ex,
+    colupper=WebDark},
+  iued/upper/.code={\let\iued@titlefmt\MakeUppercase},
+  iued/arrow/.style={overlay={\node[anchor=south east,inner sep=1.6mm]
+    at (frame.south east) {\iued@arrow[#1]};}},
+  iued/arrow/.default=WebRed,
+  iued/tab/.style 2 args={attach boxed title to top left={yshift=-0.1mm},
+    boxed title style={enhanced, sharp corners, frame hidden, colback=#1,
+      left=1.6mm, right=1.6mm, top=0.8mm, bottom=0.8mm, #2},
+    fonttitle=\usebeamerfont{kicker}, iued/upper, top=2.4mm},
+  % A: grey card
+  iued/A/normal/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebDark},
+  iued/A/alerted/.style={colback=WebRed, colbacktitle=WebRed, coltitle=white, colupper=white},
+  iued/A/example/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebRed},
+  % B: outlined box
+  iued/B/normal/.style={colback=white, colbacktitle=white, coltitle=WebDark,
+    frame empty, borderline={0.5pt}{0pt}{WebLine}},
+  iued/B/alerted/.style={colback=white, colbacktitle=white, coltitle=WebRed,
+    frame empty, borderline={0.8pt}{0pt}{WebRed}},
+  iued/B/example/.style={iued/B/normal, iued/arrow},
+  % C: red edge
+  iued/C/normal/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebDark,
+    borderline west={2pt}{0pt}{WebRed}},
+  iued/C/alerted/.style={colback=white, colbacktitle=white, coltitle=WebRed,
+    borderline west={2pt}{0pt}{WebRed}, borderline={0.5pt}{0pt}{WebLine}},
+  iued/C/example/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebDark,
+    borderline west={2pt}{0pt}{WebGrayLight}},
+  % E: teaser card
+  iued/E/normal/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebGray,
+    fonttitle=\usebeamerfont{kicker}, iued/upper, bottom=4mm, iued/arrow},
+  iued/E/alerted/.style={colback=WebRed, colbacktitle=WebRed, coltitle=white,
+    colupper=white, fonttitle=\usebeamerfont{kicker}, iued/upper, bottom=4mm,
+    iued/arrow=white},
+  iued/E/example/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebRed,
+    fonttitle=\usebeamerfont{kicker}, iued/upper, bottom=4mm, iued/arrow},
+  % F: hairlines
+  iued/F/common/.style={colback=white, colbacktitle=white, frame empty,
+    left=0mm, right=0mm, borderline south={0.5pt}{0pt}{WebLine}},
+  iued/F/normal/.style={iued/F/common, coltitle=WebDark,
+    borderline north={0.5pt}{0pt}{WebLine}},
+  iued/F/alerted/.style={iued/F/common, coltitle=WebRed,
+    borderline north={1.2pt}{0pt}{WebRed}},
+  iued/F/example/.style={iued/F/normal,
+    overlay={\node[anchor=north east,inner sep=0pt]
+      at ([yshift=-2.4mm]frame.north east) {\iued@arrow};}},
+  % G: button tab
+  iued/G/normal/.style={colback=WebCard, coltitle=white, iued/tab={WebRed}{}},
+  iued/G/alerted/.style={colback=WebCard, coltitle=white, iued/tab={WebDark}{}},
+  iued/G/example/.style={colback=WebCard, coltitle=WebRed,
+    iued/tab={white}{borderline={0.5pt}{0pt}{WebRed}}},
+  % H: red top line
+  iued/H/normal/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebDark,
+    borderline north={2pt}{0pt}{WebRed}},
+  iued/H/alerted/.style={colback=WebRed, colbacktitle=WebRed, coltitle=white,
+    colupper=white, borderline north={2pt}{0pt}{WebRedDark}},
+  iued/H/example/.style={colback=WebCard, colbacktitle=WebCard, coltitle=WebDark,
+    borderline north={2pt}{0pt}{WebDark}},
+}
+
+% begin a tcolorbox block; no title bar when the block has no title
+\newcommand\iued@tcbbegin[1]{%
+  \ifx\insertblocktitle\@empty
+    \tcbset{iued/title/.style={}}%
+  \else
+    \tcbset{iued/title/.style={title={\iued@titlefmt{\insertblocktitle}}}}%
+  \fi
+  \begin{tcolorbox}[iued/base,iued/#1,iued/title]}
+
+\newcommand\iued@tcbblocks[1]{%
+  \setbeamertemplate{block begin}{\iued@tcbbegin{#1/normal}}%
+  \setbeamertemplate{block end}{\end{tcolorbox}}%
+  \setbeamertemplate{block alerted begin}{\iued@tcbbegin{#1/alerted}}%
+  \setbeamertemplate{block alerted end}{\end{tcolorbox}}%
+  \setbeamertemplate{block example begin}{\iued@tcbbegin{#1/example}}%
+  \setbeamertemplate{block example end}{\end{tcolorbox}}}
+
+% --- D: label with short line, no box ----------------------------------------
+% #1 = line colour, #2 = label colour
+\newcommand\iued@labelbegin[2]{%
+  \par\vskip0.9ex
+  \ifx\insertblocktitle\@empty\else
+    \noindent{\color{#1}\rule[0.55ex]{1.6em}{0.8pt}}\hskip0.6em
+    {\usebeamerfont{kicker}\color{#2}\MakeUppercase{\insertblocktitle}}\par
+    \vskip0.4ex
+  \fi}
+\newcommand\iued@labelblocks{%
+  \setbeamertemplate{block begin}{\iued@labelbegin{WebRed}{WebDark}}%
+  \setbeamertemplate{block end}{\par\vskip0.6ex}%
+  \setbeamertemplate{block alerted begin}{\iued@labelbegin{WebRed}{WebRed}}%
+  \setbeamertemplate{block alerted end}{\par\vskip0.6ex}%
+  \setbeamertemplate{block example begin}{\iued@labelbegin{WebLine}{WebGray}}%
+  \setbeamertemplate{block example end}{\par\vskip0.6ex}}
+
+% --- selection -----------------------------------------------------------------
+\def\iued@bs@A{\iued@tcbblocks{A}}  \let\iued@bs@card\iued@bs@A
+\def\iued@bs@B{\iued@tcbblocks{B}}  \let\iued@bs@outline\iued@bs@B
+\def\iued@bs@C{\iued@tcbblocks{C}}  \let\iued@bs@edge\iued@bs@C
+\def\iued@bs@D{\iued@labelblocks}   \let\iued@bs@label\iued@bs@D
+\def\iued@bs@E{\iued@tcbblocks{E}}  \let\iued@bs@teaser\iued@bs@E
+\def\iued@bs@F{\iued@tcbblocks{F}}  \let\iued@bs@hairline\iued@bs@F
+\def\iued@bs@G{\iued@tcbblocks{G}}  \let\iued@bs@tab\iued@bs@G
+\def\iued@bs@H{\iued@tcbblocks{H}}  \let\iued@bs@topline\iued@bs@H
+
+\newcommand\blockstyle[1]{%
+  \ifcsname iued@bs@#1\endcsname
+    \csname iued@bs@#1\endcsname
+  \else
+    \PackageError{beamerinnerthemeiued}{Unknown block style `#1'}%
+      {Use A-H or card, outline, edge, label, teaser, hairline, tab, topline.}%
+  \fi}
+
+\blockstyle{\iued@opt@blocks}
+
+\mode
+<all>
